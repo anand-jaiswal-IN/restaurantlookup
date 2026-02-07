@@ -14,4 +14,4 @@ RUN uv sync --no-cache
 EXPOSE 8000
 
 # Run the application
-CMD ["uv", "run", "gunicorn", "--bind", "0.0.0.0:8000", "restaurantlookup.wsgi"]
+CMD ["uv", "run", "gunicorn", "restaurantlookup.wsgi", "--bind", "0.0.0.0:8000", "--limit-request-field_size", "16384", "--limit-request-fields", "200"]

@@ -22,7 +22,7 @@ class ReviewToken(TimeStampedModel):
     is_used = models.BooleanField(default=False)
 
     def __str__(self):
-        return f'{self.type_of_review} for {self.user.username}'
+        return f'{self.type_of_review} for {self.for_user.username}'
 
     def generateToken(self):
         from django.utils.crypto import get_random_string

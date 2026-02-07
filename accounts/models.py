@@ -6,6 +6,10 @@ from django.core.mail import EmailMultiAlternatives
 from datetime import timedelta
 from django.conf import settings
 
+def get_otp_expiry_time():
+    """Returns the expiry time for OTP (current time + validity minutes)"""
+    return timezone.now() + timedelta(minutes=settings.OTP_VALIDITY_MINUTES)
+
 class CustomUserManager(UserManager):
     def create_superuser(self, username, email=None, password=None, **extra_fields):
         extra_fields.setdefault("is_staff", True)
@@ -62,7 +66,7 @@ class OTP(models.Model):
     type_Of_otp = models.CharField(max_length=10, choices=type_Of_otp_choices)
     otp = models.IntegerField()
     created_at = models.DateTimeField(auto_now_add=True)
-    expiring_at = models.DateTimeField(default=timezone.now() + timedelta(minutes=settings.OTP_VALIDITY_MINUTES))
+    expiring_at = models.DateTimeField(default=get_otp_expiry_time)
     def __str__(self):
         return f"{self.user} - {self.type_Of_otp} - {self.otp}"
         

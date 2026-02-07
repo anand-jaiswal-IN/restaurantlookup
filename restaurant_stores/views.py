@@ -66,6 +66,7 @@ def your_restaurant(req, restaurant_id):
     else:
         messages.error(req, "Unauthorized user")
         return redirect(f"/accounts/profile/")
+    
     restaurant_images = RestaurantImages.objects.filter(restaurant=restaurant).all()
     restaurant_dishes = Dish.objects.filter(restaurant=restaurant).all()
 
