@@ -1,45 +1,78 @@
 # Git
 .git
 .gitignore
+.gitattributes
 
 # Docker
 .dockerignore
 Dockerfile
 docker-compose.yml
+docker-compose.*.yml
 
 # Python
 __pycache__/
 *.pyc
 *.pyo
 *.pyd
+*.pdb
 .Python
+*.py[cod]
+*$py.class
+*.so
+.pytest_cache/
+.coverage
+htmlcov/
 env/
 venv/
+.venv/
+ENV/
+.env/
+pip-log.txt
+pip-delete-this-directory.txt
 
 # Node
 node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.npm
 
 # Database
 db.sqlite3
+*.db
 
-# Media
+# Media (using Cloudinary, so skip local media)
 media/
 
-# Other
-.env
-.env.sample
-.env.production
+# Static files (will be collected in container)
+static/
+
+# Development
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Testing
+.tox/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Documentation
 README.md
+LICENSE
+docs/
+screenshots/
+dumps/
 
+# Environment files
+.env
+.env.*
+!.env.sample
 
-screenshots
-dumps
-
-static
-
-package-lock.json
-package.json
-
-requirements.txt
-
-tailwind.config.js
+# OS
+.DS_Store
+Thumbs.db
+*.bak
