@@ -75,7 +75,7 @@ def your_restaurant(req, restaurant_id):
         "restaurant" : restaurant,
         "restaurant_images" : restaurant_images,
         "restaurant_dishes" : restaurant_dishes,
-        "js" : "/restaurant_stores/js/your_restaurant.js"
+        "js" : "restaurant_stores/js/your_restaurant.js"
     }
     return render(req, "restaurant_stores/your_restaurant.html", context)
 
